@@ -99,7 +99,7 @@ Instead of a single point of failure, traffic is distributed across two isolated
 
 ### 1. Load Balancing (Round-Robin)
 ![Load balancing](Screenshots/load-balancing-test.png)
-*Figure 4: Repeated curl requests to localhost confirming Nginx load blanaces traffic in a round-robin sequence between server 1 and server 2.*
+*Figure 4: Repeated curl requests to localhost confirming Nginx load balances traffic in a round-robin sequence between server 1 and server 2.*
 Repeated  curl request to the load balancer demonstrate it alternates between the two backend servers successfully.
 
 bash
