@@ -142,7 +142,7 @@ This architecture successfully demonstrates how a startup's application remains 
 
 - **Global Access:** Public IP and DNS mapping ensure users worldwide can reach the server.
 - **Security:** Ports are strictly regulated via UFW, and SSH is locked down via CIDR subnetting, while HTTPS protects user data in transit.
-- **High Availability: the Nginx load balancer ensures that if one backend application fails, traffic automatically routes to the surviving server without the end-user noticing.
+- **High Availability:** The Nginx load balancer ensures that if one backend application fails, traffic automatically routes to the surviving server without the end-user noticing.
 
   **Next Steps** To remove browser security warnings and make this fully production-ready, the next phase would involve replacing the self-signed certificate with a trusted SSL certificate from **Let's Encrypt (Certbot)**
 
