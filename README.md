@@ -106,9 +106,60 @@ bash
 
 $ curl http://localhost
 <h1>Server 1 (8081)</h1>
+
 $ curl http://localhost
 <h1>Server 2 (8082)</h1>
 
 ### 2. HTTPS Encforcement
+![SSL Browser Warning](Screenshots/ssl-warning.png)
+*Figure 5: Browser privacy warning triggered by the self-signed SSL certificate. Clicking 'Advanced'>'Proceed' confirms HTTPS encryption is working.*
+![Site Loaded over HTTPS](Screenshots/site-https.png)
+*Figure 6: The CloudBrew application successfully loaded over HTTPS after bypassing the self-signed certificate warning, serving content from the load-balanced backend.*
+
+Accessing the site via web browser automatically redirects insecure HTTP requests to HTTPS, utilizing the self-signed certificate.
+
+> _(Note: Because the certificate is self-signed, browsers will display a "Your connection isn't private" warning. Clicking "Advanced -> proceed" proves functionality.)_
+
+### 3. Firewall & CIDR Verification  
+```bash
+$ sudo ufw status numbered
+Status: active
+    To            Action              From
+    --            ------              -----
+[1] 22/tcp        ALLOW IN            Anywhere
+[2] 80/tcp        ALLOW IN            Anywhere
+[3] 443/tcp       ALLOW IN            Anywhere
+[4] 22            ALLOW IN            102.91.93.0/24
+
+CIDR Implemented
+
+```
 
 
+---
+## Conclusion & Real-World Application
+This architecture successfully demonstrates how a startup's application remains globally accessible, secure, and reliable.
+
+- **Global Access:** Public IP and DNS mapping ensure users worldwide can reach the server.
+- **Security:** Ports are strictly regulated via UFW, and SSH is locked down via CIDR subnetting, while HTTPS protects user data in transit.
+- **High Availability: the Nginx load balancer ensures that if one backend application fails, traffic automatically routes to the surviving server without the end-user noticing.
+
+  **Next Steps** To remove browser security warnings and make this fully production-ready, the next phase would involve replacing the self-signed certificate with a trusted SSL certificate from **Let's Encrypt (Certbot)**
+
+
+  ---
+  ## Technologies Used
+  - **OS:** Ubuntu 24.04 LTS
+  - **Web Server/Proxy:** Nginx
+  - **Firewall:** UFW (Uncomplicated Firewall)
+  - **Security:** OpenSSL (Self-signed certificate generation)
+  - **Environment:** VMware Workstation (Local development) & DigitalOcean (Cloud deployment)
+
+## Connect with me
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yemisifolaranmi/)
+[![Github](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yemisif)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Echo_pinkchiffon)
+[![Substack](https://img.shields.io/badge/Substack-FF6719?style=for-the-badge&logo=substack&logoColor=white)](https://substack.com/@echopinkchiffon)
+
+Built with ❤️ and a lot of sudo commands.
